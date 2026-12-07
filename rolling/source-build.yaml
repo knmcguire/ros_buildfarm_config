@@ -12,7 +12,6 @@ jenkins_pull_request_job_priority: 40
 notifications:
   committers: false
   compiler_warnings: true
-  emails:
   maintainers: false
 repositories:
   keys:
