@@ -2,6 +2,7 @@
 # ROS buildfarm source-build file
 ---
 build_tool: colcon
+build_tool_args: '--cmake-args -DCMAKE_CONFIGURATION_TYPES=Release'
 jenkins_commit_job_priority: 50
 jenkins_job_timeout: 120
 notifications:
@@ -9,7 +10,11 @@ notifications:
   maintainers: false
 repository_whitelist:
 - ament_package
+- osrf_testing_tools_cpp
 targets:
+  _config:
+    custom_rosdep_urls:
+    - https://raw.githubusercontent.com/knmcguire/rosdistro/add-conda-ci/rosdep/sources.list.d/10-conda-ci.list
   windows:
     ltsc2025:
       amd64:
