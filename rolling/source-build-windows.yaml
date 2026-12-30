@@ -10,11 +10,11 @@ notifications:
   maintainers: false
 repository_whitelist:
 - ament_package
+- googletest
 - osrf_testing_tools_cpp
+- urdfdom_headers
+skip_ignored_repositories: true
 targets:
-  _config:
-    custom_rosdep_urls:
-    - https://raw.githubusercontent.com/knmcguire/rosdistro/add-conda-ci/rosdep/sources.list.d/10-conda-ci.list
   windows:
     ltsc2025:
       amd64:
