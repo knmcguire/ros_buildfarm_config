@@ -13,6 +13,8 @@ repository_whitelist:
 - googletest
 - osrf_testing_tools_cpp
 - urdfdom_headers
+- google_benchmark_vendor
+- fastcdr
 skip_ignored_repositories: true
 targets:
   windows:
@@ -20,6 +22,7 @@ targets:
       amd64:
 test_commits:
   default: true
+  force: true
 test_pull_requests:
   default: false
 type: source-build
