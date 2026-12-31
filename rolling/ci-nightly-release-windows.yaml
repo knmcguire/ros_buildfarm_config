@@ -1,0 +1,29 @@
+%YAML 1.1
+# ROS buildfarm ci-build file
+#
+# The build and test arguments follow nightly_win_rel on ci.ros2.org
+# (create_jenkins_job.py in ros2/ci). Differences: only the packages up to
+# rcutils, and isolated install folders (with --merge-install the second
+# build in build_and_test.py races on the shared site-packages).
+---
+build_tool: colcon
+build_tool_args: '--event-handlers console_cohesion+ console_package_list+ --cmake-args -GNinja -DCMAKE_BUILD_TYPE=Release -DINSTALL_EXAMPLES=OFF -DSECURITY=ON -DAPPEND_PROJECT_NAME_TO_INCLUDEDIR=ON --no-warn-unused-cli'
+build_tool_test_args: '--event-handlers console_cohesion+ --executor parallel --retest-until-pass 2 --ctest-args -LE xfail --pytest-args -m "not xfail"'
+# the domain id coordinator lets packages with ROS nodes be tested in parallel;
+# Ninja because colcon can't look up targets of Visual Studio projects
+install_packages:
+- colcon-ros-domain-id-coordinator
+- ninja
+# after the Ubuntu nightlies, which start at 23:15
+jenkins_job_schedule: H 3 * * *
+jenkins_job_timeout: 600
+package_selection_args: '--packages-up-to rcutils'
+repos_files:
+- https://github.com/ros2/ros2/raw/rolling/ros2.repos
+single_stage: true
+targets:
+  windows:
+    ltsc2025:
+      amd64:
+type: ci-build
+version: 1
